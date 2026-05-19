@@ -15,7 +15,7 @@ $products = $stmt->fetchAll();
 <!DOCTYPE html>
 <html lang="en">
 
-<p>Привет</p>
+<p>Привет мир</p>
 
 <head>
   <meta charset="UTF-8">
