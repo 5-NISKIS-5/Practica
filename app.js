@@ -4,21 +4,24 @@ let buttonNext = document.querySelector('.next')
 let buttonPrev = document.querySelector('.prev')
 
 let currentIndex = 0
+let setIntervalAutoPlay
 
 function showSlide(index) {
   slide[currentIndex].classList.remove('active')
   currentIndex = index
   slide[currentIndex].classList.add('active')
+
+  stopAuto()
 }
 
-buttonNext.addEventListener('click', function () {
+function slideNext() {
   let index = currentIndex + 1
   if (index >= slides) {
     index = 0
   }
 
   showSlide(index)
-})
+}
 
 buttonPrev.addEventListener('click', function () {
   let index = currentIndex - 1
@@ -28,3 +31,19 @@ buttonPrev.addEventListener('click', function () {
 
   showSlide(index)
 })
+
+buttonNext.addEventListener('click', function () {
+  slideNext()
+})
+
+
+function autoPlay() {
+  setIntervalAutoPlay = setInterval(slideNext, 3000)
+}
+
+function stopAuto() {
+  clearInterval(setIntervalAutoPlay)
+  autoPlay()
+}
+
+autoPlay()
